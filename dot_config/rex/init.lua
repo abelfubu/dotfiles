@@ -1,3 +1,69 @@
+rex.action({
+	name = "newworksession",
+	title = "Work: New Session",
+	run = function()
+		local name = rex.ui.input({
+			title = "WorkSession",
+			placeholder = "Session",
+			value = "",
+			confirm = "Create session",
+		})
+
+		if name == nil then
+			return
+		end
+
+		local created, err = rex.call("session.create", {
+			label = name,
+			initial_windows = {
+				{
+					window_label = "Orchestrator",
+					layout = {
+						split = {
+							direction = "horizontal",
+							before = {
+								block = {
+									flavor = "com.superlogical.terminal.shell",
+									options = {
+										command = { "sh", "-c", 'cd "$HOME/dev/nomo-server-app" && exec pi' },
+										interactive = true,
+									},
+								},
+							},
+							after = {
+								block = {
+									flavor = "com.superlogical.terminal.shell",
+									options = {
+										command = { "sh", "-c", 'cd "$HOME/dev/nomo-server-app" && nvim .ai/prompt.md' },
+										interactive = true,
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		})
+		if not created then
+			error(err, 0)
+		end
+
+		local window = created.initial_windows[1]
+		local focused, focus_err = rex.session.focus_block({
+			session_id = created.session_id,
+			block_id = window.block_ids[2], -- after pane (Neovim)
+		})
+		if not focused then
+			error(focus_err, 0)
+		end
+
+		rex.client.queue("session.select", {
+			session_id = created.session_id,
+			window_id = window.window_id,
+		})
+	end,
+})
+
 for _, mod in pairs({
 	{ "nvim" },
 	{ "resize" },
