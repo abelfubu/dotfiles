@@ -55,7 +55,7 @@ return {
     dir = "~/dev/moksha.nvim",
     priority = 1000,
     config = function()
-      require("moksha").setup { palette = "auto" }
+      require("moksha").setup { palette = "polar_aurora" }
     end,
   },
   {

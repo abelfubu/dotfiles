@@ -1,7 +1,7 @@
 if
   vim.g.loaded_rex_navigator
-  or not vim.env.REX_SESSION
-  or vim.env.REX_SESSION == ""
+  or not vim.env.REX_BLOCK
+  or vim.env.REX_BLOCK == ""
 then
   return {}
 end
@@ -16,7 +16,7 @@ local function navigate(wincmd, direction)
       "focus",
       direction,
       "-s",
-      vim.env.REX_SESSION,
+      vim.env.REX_BLOCK,
     }
   end
 end

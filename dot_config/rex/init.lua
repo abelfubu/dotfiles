@@ -1,7 +1,52 @@
+local work_dir = 'cd "$HOME/dev/nomo-server-app"'
+
+local function select_work_session(ctx, name, target)
+	if not ctx.server then
+		rex.client.queue("session.select", target)
+		return
+	end
+
+	-- A queued action uses the local client context. Ask the app's connection
+	-- on the remote server instead, where the new session ID is valid.
+	local listed, err = rex.call("client.list", { kinds = { "app" }, session_id = ctx.session_id })
+	local client_id
+	if listed then
+		for _, client in ipairs(listed.clients or {}) do
+			if client.connection_state ~= "lost" then
+				if client_id then
+					client_id = nil
+					break
+				end
+				client_id = client.client_id
+			end
+		end
+	end
+	if client_id then
+		local selected
+		selected, err = rex.call("client.perform", {
+			client_id = client_id,
+			action = "session.select",
+			args = target,
+			timeout_ms = 5000,
+		})
+		if selected then
+			return
+		end
+	end
+	error(
+		("Created %q on %s. Open it from that host's sidebar. Auto-open: %s"):format(
+			name,
+			ctx.server,
+			err or "could not identify a single connected Rex app"
+		),
+		0
+	)
+end
+
 rex.action({
 	name = "newworksession",
 	title = "Work: New Session",
-	run = function()
+	run = function(ctx)
 		local name = rex.ui.input({
 			title = "WorkSession",
 			placeholder = "Session",
@@ -9,9 +54,10 @@ rex.action({
 			confirm = "Create session",
 		})
 
-		if name == nil then
+		if name == nil or name:match("^%s*$") then
 			return
 		end
+		name = name:match("^%s*(.-)%s*$")
 
 		local created, err = rex.call("session.create", {
 			label = name,
@@ -25,7 +71,7 @@ rex.action({
 								block = {
 									flavor = "com.superlogical.terminal.shell",
 									options = {
-										command = { "sh", "-c", 'cd "$HOME/dev/nomo-server-app" && exec pi' },
+										command = { "sh", "-c", work_dir .. " && exec pi" },
 										interactive = true,
 									},
 								},
@@ -34,7 +80,7 @@ rex.action({
 								block = {
 									flavor = "com.superlogical.terminal.shell",
 									options = {
-										command = { "sh", "-c", 'cd "$HOME/dev/nomo-server-app" && nvim .ai/prompt.md' },
+										command = { "sh", "-c", work_dir .. " && exec nvim" },
 										interactive = true,
 									},
 								},
@@ -57,7 +103,7 @@ rex.action({
 			error(focus_err, 0)
 		end
 
-		rex.client.queue("session.select", {
+		select_work_session(ctx, name, {
 			session_id = created.session_id,
 			window_id = window.window_id,
 		})
