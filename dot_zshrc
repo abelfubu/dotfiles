@@ -87,3 +87,7 @@ export PATH="$HOME/dev/git-architect/bin:$PATH"
 if [[ $HERDR_ENV == 1 ]]; then
   nvim() { TERM=xterm-ghostty command nvim "$@"; }
 fi
+
+### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
+export PATH="/Users/abelfubu/.rd/bin:$PATH"
+### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)

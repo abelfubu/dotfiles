@@ -40,7 +40,7 @@ local function map_resize()
   local deltas = { h = "<", j = "-", k = "+", l = ">" }
   for key, delta in pairs(deltas) do
     vim.keymap.set("n", "<C-S-" .. key .. ">", function()
-      vim.cmd { cmd = "wincmd", args = { delta }, count = vim.v.count1 }
+      vim.cmd { cmd = "wincmd", args = { delta }, count = 5 }
     end, { silent = true, desc = "Resize pane " .. key })
   end
 end

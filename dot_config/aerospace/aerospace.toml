@@ -22,15 +22,15 @@ outer.right = [{ monitor."Built-in" = 8 }, 64]
 
 [mode.main.binding]
 alt-enter = 'exec-and-forget open -n -a "ghostty"'
-alt-b = 'exec-and-forget open -n -a "helium"'
-alt-a = 'exec-and-forget open -n -a "helium" --args --app="https://chatgpt.com"'
-alt-y = 'exec-and-forget open -n -a "helium" --args --app="https://youtube.com"'
-alt-m = 'exec-and-forget open -n -a "helium" --args --app="https://music.youtube.com"'
-alt-shift-m = 'exec-and-forget open -n -a "helium" --args --app="https://monkeytype.com"'
-alt-shift-w = 'exec-and-forget open -n -a "helium" --args --app="https://web.whatsapp.com"'
-alt-e = 'exec-and-forget open -n -a "helium" --args --app="https://tldraw.com"'
-alt-n = 'exec-and-forget open -n -a ghostty --args --window-padding-x=0 --window-padding-y=0 -e zsh -i -c "nvim"'
-alt-g = 'exec-and-forget open -n -a "helium" --args --app="https://github.com"'
+alt-b = 'exec-and-forget open -n -a "ardia"'
+alt-a = 'exec-and-forget open -n -a "ardia" --args --app="https://chatgpt.com"'
+alt-y = 'exec-and-forget open -a "ardia" "https://youtube.com"'
+# alt-m = 'exec-and-forget open -n -a "ardia" --args --app="https://music.youtube.com"'
+alt-m = 'exec-and-forget open -a "ardia" "https://music.youtube.com"'
+alt-shift-w = 'exec-and-forget open -n -a "ardia" --args --app="https://web.whatsapp.com"'
+alt-e = 'exec-and-forget open -a "ardia" "https://tldraw.com"'
+alt-g = 'exec-and-forget open -a "ardia" "https://github.com"'
+alt-z = 'exec-and-forget open -a "ardia" "https://portal.azure.com"'
 
 alt-w = "close"
 alt-o = "macos-native-fullscreen"
