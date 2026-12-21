@@ -22,25 +22,13 @@ local function select_work_session(ctx, name, target)
 		end
 	end
 	if client_id then
-		local selected
-		selected, err = rex.call("client.perform", {
+		rex.call("client.perform", {
 			client_id = client_id,
 			action = "session.select",
 			args = target,
 			timeout_ms = 5000,
 		})
-		if selected then
-			return
-		end
 	end
-	error(
-		("Created %q on %s. Open it from that host's sidebar. Auto-open: %s"):format(
-			name,
-			ctx.server,
-			err or "could not identify a single connected Rex app"
-		),
-		0
-	)
 end
 
 rex.action({

@@ -1,5 +1,9 @@
 return {
   {
+    "esmuellert/codediff.nvim",
+    cmd = "CodeDiff",
+  },
+  {
     "abelfubu/local-review.nvim",
     -- dir = "~/dev/local-review.nvim",
     opts = {

@@ -23,7 +23,7 @@ outer.right = [{ monitor."Built-in" = 8 }, 64]
 [mode.main.binding]
 alt-enter = 'exec-and-forget open -n -a "ghostty"'
 alt-b = 'exec-and-forget open -n -a "ardia"'
-alt-a = 'exec-and-forget open -n -a "ardia" --args --app="https://chatgpt.com"'
+# alt-a = 'exec-and-forget open -n -a "ardia" --args --app="https://chatgpt.com"'
 alt-y = 'exec-and-forget open -a "ardia" "https://youtube.com"'
 # alt-m = 'exec-and-forget open -n -a "ardia" --args --app="https://music.youtube.com"'
 alt-m = 'exec-and-forget open -a "ardia" "https://music.youtube.com"'
@@ -38,6 +38,10 @@ alt-f = "layout floating tiling"
 # Float and center the window. If it's already floating, return it back into the tiles.
 # alt-f = """exec-and-forget aerospace layout floating && open -g 'raycast://extensions/raycast/window-management/center-half' || aerospace layout tiling"""
 
+alt-tab = 'focus-monitor --wrap-around next'
+alt-shift-tab = 'focus-monitor --wrap-around prev'
+alt-shift-m = 'move-workspace-to-monitor --wrap-around next'
+
 alt-h = "focus left"
 alt-j = "focus down"
 alt-k = "focus up"
@@ -48,6 +52,7 @@ alt-shift-j = "move down"
 alt-shift-k = "move up"
 alt-shift-l = "move right"
 
+alt-a = "workspace a"
 alt-1 = "workspace 1"
 alt-2 = "workspace 2"
 alt-3 = "workspace 3"

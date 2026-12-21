@@ -17,6 +17,12 @@ map(
 map({ "n", "v" }, ";", ":", { noremap = true })
 map({ "n", "v" }, ":", ";", { noremap = true })
 
+local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+map("n", "<leader>mc", function()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  vim.cmd "nohlsearch"
+end, { desc = "Clear multicursors and search highlights" })
+
 -- Toggle relative number
 map(
   "n",
