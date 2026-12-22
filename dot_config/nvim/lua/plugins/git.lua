@@ -2,6 +2,43 @@ return {
   {
     "esmuellert/codediff.nvim",
     cmd = "CodeDiff",
+    opts = {
+      explorer = { view_mode = "tree" },
+    },
+    keys = {
+      {
+        "<leader>ds",
+        function()
+          vim.ui.select(
+            { "develop", "beta", "master" },
+            { prompt = "Origin Branch > " },
+            function(choice)
+              if choice then
+                vim.cmd.CodeDiff(choice)
+              end
+            end
+          )
+        end,
+        desc = "CodeDiff Select",
+      },
+      { "<leader>do", "<CMD>CodeDiff<CR>", desc = "CodeDiff Open" },
+      {
+        "<leader>dt",
+        function()
+          if require("codediff.api").get_session() then
+            vim.cmd.tabclose()
+          else
+            vim.cmd.CodeDiff()
+          end
+        end,
+        desc = "CodeDiff Toggle",
+      },
+      {
+        "<leader>df",
+        "<CMD>CodeDiff history %<CR>",
+        desc = "CodeDiff File History",
+      },
+    },
   },
   {
     "abelfubu/local-review.nvim",
@@ -18,76 +55,6 @@ return {
       comment_close_keys = {
         { modes = { "n" }, key = "q" },
         { modes = { "n", "i" }, key = "<C-c>" },
-      },
-    },
-  },
-  {
-    "dlyongemallo/diffview-plus.nvim",
-    version = "*",
-    lazy = false,
-    opts = {
-      default_args = {
-        DiffviewOpen = { "--imply-local" },
-      },
-      view = {
-        -- default = { layout = "diff1_inline" },
-      },
-      show_help_hints = false,
-      hide_merge_artifacts = true,
-      clean_up_buffers = true,
-      auto_close_on_empty = true,
-      enhanced_diff_hl = true,
-      diffopt = {
-        algorithm = "histogram",
-      },
-      file_panel = {
-        mark_placement = "sign_column",
-        always_show_marks = false,
-        win_config = {
-          width = 60,
-        },
-      },
-      hooks = {
-        view_enter = function()
-          pcall(require("utils.ui.breadcrumb").disable)
-        end,
-        view_leave = function()
-          pcall(require("utils.ui.breadcrumb").enable)
-        end,
-      },
-    },
-    keys = {
-      {
-        "<leader>ds",
-        function()
-          vim.ui.select(
-            { "develop", "beta", "master" },
-            { prompt = "Origin Branch > " },
-            function(choice)
-              require("diffview").open { choice }
-            end
-          )
-        end,
-        desc = "DiffView Select",
-      },
-      {
-        "<leader>do",
-        function()
-          require("diffview").open {}
-        end,
-        desc = "DiffView Open",
-      },
-      {
-        "<leader>dt",
-        function()
-          require("diffview").toggle {}
-        end,
-        desc = "DiffView Toggle",
-      },
-      {
-        "<leader>df",
-        "<CMD>DiffviewFileHistory %<CR>",
-        desc = "DiffView file history",
       },
     },
   },

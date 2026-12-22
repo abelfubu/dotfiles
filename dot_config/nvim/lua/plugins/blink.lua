@@ -5,7 +5,15 @@ return {
     cmdline = { enabled = true },
     appearance = { nerd_font_variant = "normal" },
     fuzzy = { implementation = "prefer_rust" },
-    sources = { default = { "lsp", "snippets", "buffer", "path" } },
+    sources = {
+      default = { "lsp", "snippets", "buffer", "path", "sqmeow" },
+      providers = {
+        sqmeow = {
+          name = "Sqmeow",
+          module = "sqmeow.completion.blink",
+        },
+      },
+    },
     keymap = {
       preset = "enter",
       ["<D-Space>"] = { "show" },

@@ -37,7 +37,7 @@ NVIM_APPNAME=abelfubu/dotfiles/dot_config/nvim nvim
 + [stevearc/conform.nvim](https://dotfyle.com/plugins/stevearc/conform.nvim)
 ### git
 
-+ [sindrets/diffview.nvim](https://dotfyle.com/plugins/sindrets/diffview.nvim)
++ [esmuellert/codediff.nvim](https://github.com/esmuellert/codediff.nvim)
 + [lewis6991/gitsigns.nvim](https://dotfyle.com/plugins/lewis6991/gitsigns.nvim)
 ### lsp
 
