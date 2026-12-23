@@ -49,6 +49,19 @@ return {
         section_separators = { left = "", right = "" },
         component_separators = { left = "", right = "" },
       },
+      sections = {
+        lualine_a = {
+          {
+            function()
+              local cwd = vim.fn.getcwd()
+              local name = vim.fn.fnamemodify(cwd, ":t")
+              return name ~= "" and name or cwd
+            end,
+            icon = "",
+            color = { fg = "#ffffff", bg = "#b91c1c" },
+          },
+        },
+      },
     },
   },
   {
@@ -57,35 +70,6 @@ return {
     config = function()
       require("moksha").setup { palette = "auto" }
     end,
-  },
-  {
-    "stevearc/oil.nvim",
-    ---@module 'oil'
-    ---@type oil.SetupOpts
-    opts = {
-      keymaps = {
-        ["g?"] = { "actions.show_help", mode = "n" },
-        ["<CR>"] = "actions.select",
-        ["q"] = { "actions.close", mode = "n" },
-        ["<C-p>"] = { "actions.preview", opts = { split = "botright" } },
-        ["_"] = { "actions.open_cwd", mode = "n" },
-        ["-"] = { "actions.parent", mode = "n" },
-        ["gx"] = "actions.open_external",
-        ["g."] = { "actions.toggle_hidden", mode = "n" },
-      },
-      use_default_keymaps = false,
-      view_options = {
-        show_hidden = true,
-      },
-      float = {
-        preview_split = "right",
-      },
-      preview = {
-        max_width = 0.8,
-      },
-    },
-    dependencies = { { "nvim-mini/mini.icons", opts = {} } },
-    lazy = false,
   },
   {
     "ThePrimeagen/harpoon",
